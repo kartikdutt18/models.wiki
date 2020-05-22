@@ -16,7 +16,7 @@ Use our constructor to pass the required information about the dataset that you 
 
 **Constructor Parameters**
 
-For simply trying out or dataloader without any hassle, just pass the dataset name and whether or not to shuffle data and you are done.
+For simply trying out our dataloader without any hassle, just pass the dataset name and whether or not to shuffle data and you are done.
 For example, Loading mnist dataset is very simple.
 
 **Simple Usage**
