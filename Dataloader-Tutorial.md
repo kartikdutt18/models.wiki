@@ -49,7 +49,7 @@ Dataloader<arma::mat, arma::mat, mlpack::data::MinMaxScaler> dataloader("Pascal-
     true, 0.7, true, {"horizontal-flip", "vertical-flip"}, 0.2);
 ```
 
-Refer to [accessor methods](3-Accessor-Methods-Using-DataLoader-object-for-training-and-inference) in data loader to understand how to use data loader for training and testing. 
+Refer to [accessor methods](#3-Accessor-Methods-Using-DataLoader-object-for-training-and-inference) in data loader to understand how to use data loader for training and testing. 
 
 ### 2. **Loading Other datasets**
 
