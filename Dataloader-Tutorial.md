@@ -12,7 +12,7 @@ ScalerType : mlpack's Scaler Object for scaling features.
 
 ### 1. **Loading Popular datasets**
 
-Use our constructor to pass the required information about the dataset that you want to load and we will download it, extract it and process it so that it's ready to use. For supported datasets take a look at this [list](4-Supported-Datasets).
+Use our constructor to pass the required information about the dataset that you want to load and we will download it, extract it and process it so that it's ready to use. For supported datasets take a look at this [list](4-supported-datasets).
 
 **Constructor Parameters**
 
