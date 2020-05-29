@@ -12,7 +12,7 @@ ScalerType : mlpack's Scaler Object for scaling features.
 
 ### 1. **Loading Popular datasets**
 
-Use our constructor to pass the required information about the dataset that you want to load and we will download it, extract it and process it so that it's ready to use. For supported datasets take a look at this [list](4-supported-datasets).
+Use our constructor to pass the required information about the dataset that you want to load and we will download it, extract it and process it so that it's ready to use. For supported datasets take a look at this [list](#4-supported-datasets).
 
 **Constructor Parameters**
 
@@ -112,7 +112,7 @@ irisDataloader(datasetPath, isTrainingData, shuffleData, ratioForTrainTestSplit,
     useFeatureScaling, dropHeader, startInputFeatures, endInputFeatures, startInputLabels);
 
 ```
-Refer to [accessor methods](3-Accessor-Methods-Using-DataLoader-object-for-training-and-inference) in data loader to understand how to use data loader for training and testing. 
+Refer to [accessor methods](#3-Accessor-Methods-Using-DataLoader-object-for-training-and-inference) in data loader to understand how to use data loader for training and testing. 
 
 
 ### 3. **Accessor Methods : Using DataLoader object for training and inference**
