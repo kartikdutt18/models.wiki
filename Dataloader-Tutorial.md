@@ -151,4 +151,11 @@ TestSet() : Returns a tuple containing both TestFeatures and TestLabels.
 ```
 
 ### 4. **Supported Datasets**
-Currently we only support mnist dataset. Over the next few weeks we will be adding support for various other datasets such as Pascal-VOC, Imagenet and so many more. We are an open source organization and we really appreciate it if you take the time to add any popular dataset in the dataloader or you can open an issue and someone will get to it.
+
+Currently supported datasets are mentioned below :
+|  **Dataset** | **Usage** | **Details** |
+| --- | --- | --- |
+|  MNIST | DataLoader<>&nbsp;("mnist"); | MNIST dataset is the de facto “hello world” dataset of computer vision.<br/> Each image is 28 pixels in height and 28 pixels in width, for a total of 784 pixels in total. The first column, called "label", is the digit that was drawn by the user. The rest of the columns contain the pixel-values of the associated image.|
+|  Pascal VOC Detection | DataLoader<mat, field<vec>>&nbsp;("voc-detection") | The Pascal VOC challenge is a very popular dataset for building and evaluating algorithms for image classification, object detection and segmentation.<br/> VOC detection dataset provides support for loading object detection dataset in PASCAL VOC. Note : By default we refer to VOC - 2012 dataset as VOC dataset.|
+
+We are an open source organization and we really appreciate it if you take the time to add any popular dataset in the dataloader or you can open an issue and someone will get to it.
