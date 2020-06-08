@@ -1,5 +1,19 @@
 models provide an easy to use data loader to load popular datasets in just a single line of code. Maybe you want to use it some other dataset and you can do that too.
 
+### 0. **Contents**
+
+ 1. [Loading Popular Datasets](#1-Loading-Popular-Datasets)
+ 2. [Loading Other Datasets](#2-Loading-Other-Datasets)
+
+    i. [Load CSV](#Load-CSV)
+
+    ii. [Loading Image Dataset](#Load-Image-Dataset)
+
+    iii. [Load Object Detection Dataset](#Load-Object-Detection-Dataset)
+
+ 3. [Accessor Methods](#3-Accessor-Methods-Using-DataLoader-object-for-training-and-inference)
+ 4. [Supported Datasets](#4-Supported-Datasets)
+
 **Template Parameters:**
 
 Dataloader requires defaults to using arma::mat for training features and prediction however those of who want to play around with other armadillo types can simply pass template parameters to change them.
