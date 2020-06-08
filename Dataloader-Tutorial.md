@@ -7,9 +7,9 @@ models provide an easy to use data loader to load popular datasets in just a sin
 
     i. [Load CSV](#Load-CSV)
 
-    ii. [Loading Image Dataset](#Load-Image-Dataset)
+    ii. [Loading Image Dataset](Load-Image-Dataset)
 
-    iii. [Load Object Detection Dataset](#Load-Object-Detection-Dataset)
+    iii. [Load Object Detection Dataset](Load-Object-Detection-Dataset)
 
  3. [Accessor Methods](#3-Accessor-Methods-Using-DataLoader-object-for-training-and-inference)
  4. [Supported Datasets](#4-Supported-Datasets)
