@@ -19,10 +19,10 @@ Take a look at our list of [supported augmentations](#supported-augmentations).
 Use the `Transform` function to apply augmentation to the dataset.
 
 ```
-dataset Dataset on which augmentation will be applied.
-datapointWidth Width of a single data point i.e. Since each column represents a separate data point.
-datapointHeight Height of a single data point.
-datapointDepth Depth of a single data point. For 2-dimensional data point, set it to 1. Defaults to 1.
+dataset : Dataset on which augmentation will be applied.
+datapointWidth : Width of a single data point i.e. Since each column represents a separate data point.
+datapointHeight : Height of a single data point.
+datapointDepth : Depth of a single data point. For 2-dimensional data point, set it to 1. Defaults to 1.
 ```
 
 An example code snippet is given below : 
