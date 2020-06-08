@@ -124,8 +124,120 @@ size_t startInputLabels = -1;
 
 irisDataloader(datasetPath, isTrainingData, shuffleData, ratioForTrainTestSplit,
     useFeatureScaling, dropHeader, startInputFeatures, endInputFeatures, startInputLabels);
+```
+
+**Load Image Dataset**
+
+Use our `LoadImageDatasetFromDirectory` to load image dataset in given directory. Directory should contain folders with folder name as class label and each folder should contain images corresponding to the class name. A sample directory structure is given below.
+```
+-- Directory
+   -- class-name-1
+       -- image1.jpg
+       -- image2.jpg
+   -- class-name-2
+       -- image1.jpg
+       -- image2.jpg
+```
+
+**Simple Usage of Load Image Dataset**
 
 ```
+pathToDataset Path to all folders containing all images.
+imageWidth Width of images in dataset.
+imageHeight Height of images in dataset.
+imageDepth Depth of images in dataset.
+trainData Determines whether data is training set or test set.
+shuffle Boolean to determine whether or not to shuffle the data.
+validRatio Ratio of dataset to be used for validation set.
+augmentation Vector strings of augmentations supported by mlpack.
+augmentationProbability Probability of applying augmentation to a particular image.
+```
+
+A sample code snippet is given below.
+
+```cpp
+DataLoader<> dataloader;
+std::string pathToDataset = "./path/to/dataset";
+size_t imageWidth = 32, imageHeight = 32, imageDepth = 3;
+dataloader.LoadImageDatasetFromDirectory(pathToDataset, imageWidth, imageHeight, imageDepth);
+```
+
+**Advanced Usage**
+
+Use parameters such as augmentation and validRatio to increase robustness of model and create validation dataset.
+
+```cpp
+DataLoader<> dataloader;
+std::string pathToDataset = "./path/to/dataset";
+bool trainData = true;
+double validRatio = 0.2;
+std::vector<std::string> augmentation = {"resize 64", "horizontal-flip"};   
+size_t imageWidth = 32, imageHeight = 32, imageDepth = 3;
+dataloader.LoadImageDatasetFromDirectory(pathToDataset, imageWidth, imageHeight, imageDepth,
+    trainData, validRatio, augmentation);
+```
+
+**Load Object Detection Dataset**
+
+We provide support to load annotations represented in XML files and their corresponding images. If your dataset contains fixed number of objects in each annotation use matrix type to load your dataset else use field type for labels / annotations. If images are not of same size pass a vector containing resize parameter. By default, each image is resized to 64 x 64. Each XML file should correspond to a single image in images folder. XML file should containg the following :
+1. Each XML file should be wrapped in XML-annotation tag.
+2. Filename of image in images folder will be depicted by XML-filename tag.
+3. XML-Object tag depicting characteristics of bounding box.
+4. Each object tag should contain name tag i.e. class of the object.
+5. Each object tag should contain bndbox tag containing xmin, ymin, xmax, ymax.
+
+NOTE : Labels are assigned using classes vector. Set verbose to 1 to print labels and their corresponding class. The labels type should be field type here.
+
+```
+pathToAnnotations Path to the folder containing XML type annotation files.
+pathToImages Path to folder containing images corresponding to annotations.
+classes Vector of strings containing list of classes. Labels are assigned according to this vector.
+validRatio Ratio of dataset that will be used for validation.
+shuffle Boolean to determine whether the dataset is shuffled.
+augmentation Vector strings of augmentations supported by mlpack.
+augmentationProbability Probability of applying augmentation to a particular cell.
+absolutePath Boolean to determine if absolute path is used. Defaults to false.
+baseXMLTag XML tag name which wraps around the annotation file.
+imageNameXMLTag XML tag name which holds the value of image filename.
+objectXMLTag XML tag name which holds details of bounding box i.e. class and coordinates of bounding box.
+bndboxXMLTag XML tag name which holds coordinates of bounding box.
+classNameXMLTag XML tag name inside objectXMLTag which holds the name of the class of bounding box.
+x1XMLTag XML tag name inside bndboxXMLTag which hold value of lower most x coordinate of bounding box.
+y1XMLTag XML tag name inside bndboxXMLTag which hold value of lower most y coordinate of bounding box.
+x2XMLTag XML tag name inside bndboxXMLTag which hold value of upper most x coordinate of bounding box.
+y2XMLTag XML tag name inside bndboxXMLTag which hold value of upper most y coordinate of bounding box.
+```
+
+**Simple Usage**
+
+```cpp
+DataLoader<> dataloader;
+vector<string> classes = {"class-name-0", "class-name-1", "class-name-2"};
+dataloader.LoadObjectDetectionDataset("path/to/annotations/", "path/to/images/", classes);
+```
+
+** Advanced Usage of Object Detection Dataloader**
+
+Use XML-Tag parameters to specify tags that the dataloader should look for. Also use parameters like augmentation to make model robust.
+
+```cpp
+DataLoader<> dataloader;
+// Class names in augmentations.
+vector<string> classes = {"class-name-0", "class-name-1", "class-name-2"};
+// Percentage of data to be used for validation dataset.
+double validRatio = 0.2;
+// Transforms that will be applied to the dataset.
+std::vector<std::string> augmentation = {"resize 64", "horizontal-flip"};
+double augmentationProbability = 0.2;
+
+// Lets assume annotation files are wrapped around XML_Dataset.
+std::string baseXMLTag = "XML_Dataset";
+
+dataloader.LoadObjectDetectionDataset("path/to/annotations/", "path/to/images/", classes,
+    validRatio, augmentation, augmentationProbability, false, baseXMLTag);
+```
+
+
 Refer to [accessor methods](#3-Accessor-Methods-Using-DataLoader-object-for-training-and-inference) in data loader to understand how to use data loader for training and testing. 
 
 
