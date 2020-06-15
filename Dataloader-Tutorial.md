@@ -11,7 +11,7 @@ models provide an easy to use data loader to load popular datasets in just a sin
 
     iii. [Load Object Detection Dataset](Load-Object-Detection-Dataset)
 
- 3. [Accessor Methods](#3-Accessor-Methods-Using-DataLoader-object-for-training-and-inference)
+ 3. [Accessor Methods](#3-accessor-methods--using-dataloader-object-for-training-and-inference)
  4. [Supported Datasets](#4-Supported-Datasets)
 
 **Template Parameters:**
