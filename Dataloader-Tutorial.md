@@ -5,7 +5,7 @@ models provide an easy to use data loader to load popular datasets in just a sin
  1. [Loading Popular Datasets](#1-Loading-Popular-Datasets)
  2. [Loading Other Datasets](#2-Loading-Other-Datasets)
 
-    i. [Load CSV](#Load-CSV)
+    i. [Load CSV](##Load-CSV)
 
     ii. [Loading Image Dataset](Load-Image-Dataset)
 
