@@ -19,9 +19,38 @@ Each model accepts at least the following parameters.
 OutputLayerType The output layer type used to evaluate the network.
 InitializationRuleType Rule used to initialize the weight matrix.
 ```
+Refer to default value of each model. There might be additional template parameters for some models.
 
-***iii. Functions of Model**
-Complete this.
+**iii. Functions of Model**
+Each model in the models repository has the following functions:
+
+**1. GetModel()**
+
+This is member function that returns the model. The object is returned by reference and hence can be used for training / inference.
+
+**Usage:** 
+```
+FFN<> model = modelObject.GetModel();
+```
+
+**2. LoadModel(std::string filePath)**
+
+**Parameters:**
+```
+filePath : Path to determine the model the file where the model will be loaded from.
+```
+
+Model will be loaded from the specified file.
+
+**3. SaveModel(std::string filePath)**
+
+**Parameters:**
+```
+filePath : Path to determine the model the file where the model will be saved.
+```
+
+Model will be saved to the specified file.
+
 ### 2. Object Classification Models
 
 List of supported Object classification models is given below.
@@ -50,3 +79,22 @@ DaknetVersion Version of DarkNet. Defaults to version 19. Possible values are 19
    
 **Constructor Parameters**
 
+Darknet supports two constructors that accept image dimensions as separate constructor parameters or as a tuple.
+
+Parameters of the first constructor are given below: 
+```
+inputShape : A three-valued tuple indicating input shape. First value is number of Channels (Channels-First). Second value is input height.
+             Third value corresponds to the input width.
+numClasses : Optional number of classes to classify images into, only to be specified if includeTop is  true.
+weights : One of 'none', 'cifar10'(pre-training on CIFAR10) or path to weights.
+```
+
+Parameters of the second constructor are given below:
+```
+inputChannels : Number of input channels of the input image.
+inputWidth : Width of the input image.
+inputHeight : Height of the input image.
+numClasses : Optional number of classes to classify images into, only to be specified if includeTop is  true.
+weights : One of 'none', 'cifar10'(pre-training on CIFAR10) or path to weights.
+includeTop : Must be set to true if weights are set.
+```
